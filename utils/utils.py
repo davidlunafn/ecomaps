@@ -11,7 +11,6 @@ from matplotlib.patches import Rectangle
 import datetime
 
 
-sys.path.append('/gdrive/MyDrive/Codes/EAI-temporal-large-scale/src')
 
 
 def getLongMatrix(paths, fs, nfft, temporal_bins, days):
@@ -220,7 +219,7 @@ class AcousticMap():
         self.__plotIndex(self.b2, 'B2', ax[1, 3], sun_hour, normalized)
 
         fig.tight_layout()
-        fig.savefig('/gdrive/MyDrive/Codes/EAI-temporal-large-scale/graphics/indicesAcousticMaps.pdf',
+        fig.savefig('../graphics/indicesAcousticMaps.pdf',
             bbox_inches='tight',dpi=200)
 
         plt.show()
@@ -351,7 +350,7 @@ def plotLongSpectrogramChoirsPCA(X, t, f, nsubplots, ndays, nbins,
 
     fig.tight_layout()
     fig.savefig(
-            '/gdrive/MyDrive/Codes/EAI-temporal-large-scale/graphics/all_long_term_pca.pdf', 
+            '../graphics/all_long_term_pca.pdf', 
             bbox_inches='tight',dpi=200)
     fig.show()
 
@@ -426,7 +425,7 @@ def plotLongSpectrogramChoirs(X, t, f, nsubplots, ndays, nbins,
 
     fig.tight_layout()
     fig.savefig(
-            '/gdrive/MyDrive/Codes/EAI-temporal-large-scale/graphics/all_long_term.pdf', 
+            '../graphics/all_long_term.pdf', 
             bbox_inches='tight',dpi=200)
     fig.show()
 
@@ -517,7 +516,7 @@ def plotLongSpectrogramChoirsComp(X, t, f, nsubplots, ndays, nbins,
 
     fig.tight_layout()
     fig.savefig(
-            '/gdrive/MyDrive/Codes/EAI-temporal-large-scale/graphics/single_long_term.pdf', 
+            '../graphics/single_long_term.pdf', 
             bbox_inches='tight',dpi=200)
     fig.show()
 
