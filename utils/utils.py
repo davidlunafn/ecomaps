@@ -299,14 +299,17 @@ def plotLongSpectrogramChoirsPCA(X, t, f, nsubplots, ndays, nbins,
     for p in range(nsubplots):
         xtemp = X[:, p*nbins*ndays:(p+1)*nbins*ndays]
         t[p*nbins*ndays:(p+1)*nbins*ndays]
-        ax[p].pcolormesh(t[p*nbins*ndays:(p+1)*nbins*ndays], f/1000,
+        c = ax[p].pcolormesh(t[p*nbins*ndays:(p+1)*nbins*ndays], f/1000,
                          xtemp, cmap='jet',
-                         vmin=np.percentile(xtemp,0.1)-np.percentile(xtemp,0.1)*0.0,
-                         vmax=np.percentile(xtemp,99.99),
+                         vmin=-160,
+                         vmax=-90,
                          rasterized=True)
 
         ax[p].set_xlabel('Date', fontsize=12)
         ax[p].set_ylabel('Frequency [kHz]', fontsize=12)
+        cbar = fig.colorbar(c, ax=ax[p])
+        cbar.ax.tick_params(labelsize=10)
+        cbar.set_label('Magnitude [dB]', fontsize=12)
 
         ax[p].set_xticks(
             t[np.linspace((p*nbins*ndays)+nbins, (p+1)*nbins*ndays, ndays, dtype=int)])
@@ -348,7 +351,6 @@ def plotLongSpectrogramChoirsPCA(X, t, f, nsubplots, ndays, nbins,
                 count += 1
                 count2 += 1
 
-    fig.tight_layout()
     fig.savefig(
             '../graphics/all_long_term_pca.pdf', 
             bbox_inches='tight',dpi=200)
@@ -375,14 +377,17 @@ def plotLongSpectrogramChoirs(X, t, f, nsubplots, ndays, nbins,
     for p in range(nsubplots):
         xtemp = X[:, p*nbins*ndays:(p+1)*nbins*ndays]
         t[p*nbins*ndays:(p+1)*nbins*ndays]
-        ax[p].pcolormesh(t[p*nbins*ndays:(p+1)*nbins*ndays], f/1000,
+        c = ax[p].pcolormesh(t[p*nbins*ndays:(p+1)*nbins*ndays], f/1000,
                          xtemp, cmap='jet',
-                         vmin=np.percentile(xtemp,0.1)-np.percentile(xtemp,0.1)*0.2,
-                         vmax=np.percentile(xtemp,99.99),
+                         vmin=-90,
+                         vmax=-155,
                          rasterized=True)
 
         ax[p].set_xlabel('Date', fontsize=12)
         ax[p].set_ylabel('Frequency [kHz]', fontsize=12)
+        cbar = fig.colorbar(c, ax=ax[p])
+        cbar.ax.tick_params(labelsize=10)
+        cbar.set_label('Magnitude [dB]', fontsize=12)
 
         ax[p].set_xticks(
             t[np.linspace((p*nbins*ndays)+nbins, (p+1)*nbins*ndays, ndays, dtype=int)])
@@ -423,7 +428,6 @@ def plotLongSpectrogramChoirs(X, t, f, nsubplots, ndays, nbins,
                 count += 1
                 count2 += 1
 
-    fig.tight_layout()
     fig.savefig(
             '../graphics/all_long_term.pdf', 
             bbox_inches='tight',dpi=200)
@@ -450,10 +454,10 @@ def plotLongSpectrogramChoirsComp(X, t, f, nsubplots, ndays, nbins,
     for p in range(nsubplots):
         xtemp = X[:, p*nbins*ndays:(p+1)*nbins*ndays]
         t[p*nbins*ndays:(p+1)*nbins*ndays]
-        ax[p].pcolormesh(t[p*nbins*ndays:(p+1)*nbins*ndays], f/1000,
+        c = ax[p].pcolormesh(t[p*nbins*ndays:(p+1)*nbins*ndays], f/1000,
                          xtemp, cmap='jet',
-                         vmin=np.percentile(xtemp,0.1)-np.percentile(xtemp,0.1)*0.12,
-                         vmax=np.percentile(xtemp,99.99),
+                         vmin=-170,
+                         vmax=-90,
                          rasterized=True)
 
         ax[p].set_xlabel('Date', fontsize=12)
@@ -467,11 +471,14 @@ def plotLongSpectrogramChoirsComp(X, t, f, nsubplots, ndays, nbins,
         ax[p].set_xticklabels(tick_labels, fontsize=10)
         ax[p].set_yticklabels(['0','0','2','4'], fontsize=10)
         #ax[p].set_ylim(0.2,2.5)
+        cbar = fig.colorbar(c, ax=ax[p])
+        cbar.ax.tick_params(labelsize=10)
+        cbar.set_label('Magnitude [dB]', fontsize=12)
 
-        ax[p+1].pcolormesh(t[p*nbins*ndays:(p+1)*nbins*ndays], f/1000,
+        c = ax[p+1].pcolormesh(t[p*nbins*ndays:(p+1)*nbins*ndays], f/1000,
                          xtemp, cmap='jet',
-                         vmin=np.percentile(xtemp,0.1)-np.percentile(xtemp,0.1)*0.12,
-                         vmax=np.percentile(xtemp,99.99),
+                         vmin=-170,
+                         vmax=-90,
                          rasterized=True)
 
         ax[p+1].set_xlabel('Date', fontsize=12)
@@ -482,7 +489,14 @@ def plotLongSpectrogramChoirsComp(X, t, f, nsubplots, ndays, nbins,
 
         ax[p+1].set_xticklabels(tick_labels, fontsize=10)
         ax[p+1].set_yticklabels(['0','0','2','4'], fontsize=10)
+        #ax[p+1].set_ylim(0.2,2)
+        #ax[p].set_ylim(0.2,2)
+
         #ax[p+1].set_ylim(0.2,2.5)
+
+        cbar = fig.colorbar(c, ax=ax[p+1])
+        cbar.ax.tick_params(labelsize=10)
+        cbar.set_label('Magnitude [dB]', fontsize=12)
 
         if plot_rect:
             for d in range(ndays):
@@ -514,7 +528,7 @@ def plotLongSpectrogramChoirsComp(X, t, f, nsubplots, ndays, nbins,
                 count += 1
                 count2 += 1
 
-    fig.tight_layout()
+    #fig.tight_layout()
     fig.savefig(
             '../graphics/single_long_term.pdf', 
             bbox_inches='tight',dpi=200)
